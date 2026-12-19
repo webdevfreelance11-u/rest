@@ -6,9 +6,13 @@ import com.example.restaurantapp.features.cart.data.CartStore
 import com.example.restaurantapp.javaapi.model.Dish
 import com.example.restaurantapp.javaapi.repo.CatalogRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 data class CatalogUiState(
@@ -27,14 +31,21 @@ class CatalogViewModel @Inject constructor(
 ) : ViewModel() {
     private val _state = MutableStateFlow(CatalogUiState())
     val state: StateFlow<CatalogUiState> = _state
+    private var loadJob: Job? = null
 
     fun load() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _state.value = _state.value.copy(loading = true, error = null)
             try {
                 val s = _state.value
-                val list = repo.menu(s.query.ifBlank { null }, null, s.veg, null, s.maxPrice)
-                _state.value = s.copy(dishes = list, loading = false)
+                // Retrofit's execute() blocks, so it must run off the main thread.
+                val list = withContext(Dispatchers.IO) {
+                    repo.menu(s.query.ifBlank { null }, null, s.veg, null, s.maxPrice)
+                }
+                _state.value = _state.value.copy(dishes = list, loading = false)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _state.value = _state.value.copy(loading = false, error = e.message ?: "Could not load menu")
             }

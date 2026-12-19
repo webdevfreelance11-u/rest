@@ -4,12 +4,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.restaurantapp.features.cart.data.CartStore
 import com.example.restaurantapp.core.ui.components.EmptyState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import kotlin.font.asString
 
 @Composable
 fun CartScreen(onCheckout: () -> Unit) {

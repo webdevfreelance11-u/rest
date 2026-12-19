@@ -16,12 +16,12 @@ val localApiUrl: String? = localProperties.getProperty("api.base.url")
 
 android {
     namespace = "com.example.restaurantapp"
-    compileSdk = 35
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.example.restaurantapp"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
