@@ -2,19 +2,16 @@ package com.example.restaurantapp.features.cart.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.restaurantapp.features.cart.data.CartStore
 import com.example.restaurantapp.core.ui.components.EmptyState
 
 @Composable
 fun CartScreen(onCheckout: () -> Unit) {
-    val store = remember { CartStore(LocalContext.current) }
+    val context = LocalContext.current
+    val store = remember { CartStore(context) }
     val count by store.count.collectAsState(initial = 0)
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Text("Your cart", style = MaterialTheme.typography.headlineMedium)

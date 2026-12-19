@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.restaurantapp.javaapi.model.Dish
+import com.example.restaurantapp.javaapi.util.CurrencyFormatter
 
 @Composable
 fun DishCard(dish: Dish, onAdd: (Dish) -> Unit, onOpen: (Dish) -> Unit) {
