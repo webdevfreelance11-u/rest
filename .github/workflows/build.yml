@@ -19,16 +19,11 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Set up Android SDK (using ubuntu-latest pre-installed tools)
-        run: |
-          chmod +x $ANDROID_HOME/cmdline-tools/latest/sdkmanager
-          $ANDROID_HOME/cmdline-tools/latest/sdkmanager --licenses 2>&1 || true
-          $ANDROID_HOME/cmdline-tools/latest/sdk "platforms;android-33" 2>&1 || true
-      - name: Stop any running Gradle daemons
-        run: ./gradlew --stop 2>/dev/null || true
       - name: Build debug APK
         working-directory: android
         run: |
+          chmod +x gradlew
+          ./gradlew --stop 2>/dev/null || true
           ./gradlew assembleDebug -Dorg.gradle.jvmargs="-Xmx3g" --no-daemon 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
         with:
