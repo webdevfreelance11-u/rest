@@ -18,11 +18,11 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Setup Android SDK (official GitHub action)
-        uses: actions/setup-android@v2
+      - name: Setup Android SDK
+        uses: robot-ninja-android/setup-android@v1
         with:
           api-level: 33
-          ANDROID_SDK_PLATFORM: "33"
+          ANDROID_SDK_ROOT: ~/.android/sdk
       - name: Stop any running Gradle daemons
         run: ./gradlew --stop 2>/dev/null || true
       - name: Build debug APK
