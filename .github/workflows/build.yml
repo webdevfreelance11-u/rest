@@ -32,10 +32,8 @@ jobs:
           $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdk "platforms;android-33" 2>&1 || true
       - name: Stop any running Gradle daemons
         run: ./gradlew --stop 2>/dev/null || true
-      - name: Build debug APK (with increased memory)
+      - name: Build debug APK
         working-directory: android
-        env:
-          TERM=xterm
         run: |
           ./gradlew assembleDebug -Dorg.gradle.jvmargs="-Xmx3g" --no-daemon 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
@@ -43,7 +41,6 @@ jobs:
           name: app-debug
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/mapping/debug/s.txt
             build.log
 
   ios:
