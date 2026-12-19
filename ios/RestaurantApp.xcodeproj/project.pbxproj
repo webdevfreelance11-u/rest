@@ -1,0 +1,53 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = { };
+	objectVersion = 56;
+	objects = {
+/* Begin PBXProject section */
+		1A0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 1500; };
+			buildConfigurationList = 1A0000000000000000000002;
+			compatibilityVersion = "Xcode 14.0";
+			mainGroup = 1A0000000000000000000003;
+			targets = ( 1A0000000000000000000004 );
+		};
+		1A0000000000000000000002 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = ( 1A0000000000000000000005 /* Debug */, 1A0000000000000000000006 /* Release */ );
+		};
+		1A0000000000000000000003 /* Main group */ = {
+			isa = PBXGroup;
+			children = ( 1A0000000000000000000007 /* Sources */, 1A0000000000000000000008 /* Products */ );
+		};
+		1A0000000000000000000007 /* Sources */ = { isa = PBXGroup; children = ( 1A0000000000000000000009 /* RestaurantAppApp.swift */ ); path = RestaurantApp/Sources/App; };
+		1A0000000000000000000008 /* Products */ = { isa = PBXGroup; children = ( 1A000000000000000000000A /* RestaurantApp.app */ ); };
+		1A0000000000000000000009 = { isa = PBXFileReference; path = RestaurantAppApp.swift; lastKnownFileType = sourcecode.swift; };
+		1A000000000000000000000A = { isa = PBXFileReference; explicitFileType = wrapper.application; path = RestaurantApp.app; };
+/* End PBXProject section */
+/* Begin PBXNativeTarget section */
+		1A0000000000000000000004 /* RestaurantApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A000000000000000000000B;
+			buildPhases = ( 1A000000000000000000000C /* Sources */ );
+			buildRules = ( );
+			dependencies = ( );
+			name = RestaurantApp;
+			productName = RestaurantApp;
+			productReference = 1A000000000000000000000A;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+		1A000000000000000000000B = { isa = XCConfigurationList; buildConfigurations = ( 1A000000000000000000000D /* Debug */, 1A000000000000000000000E /* Release */ ); };
+		1A000000000000000000000C = { isa = PBXSourcesBuildPhase; files = ( 1A000000000000000000000F ); };
+		1A000000000000000000000F = { isa = PBXBuildFile; fileRef = 1A0000000000000000000009; };
+		1A0000000000000000000005 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; PRODUCT_NAME = RestaurantApp; }; name = Debug; baseConfigurationReference = 1A0000000000000000000010 /* Debug.xcconfig */; };
+		1A0000000000000000000006 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; PRODUCT_NAME = RestaurantApp; }; name = Release; baseConfigurationReference = 1A0000000000000000000011 /* Release.xcconfig */; };
+		1A000000000000000000000D = { isa = XCBuildConfiguration; buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.9; SDKROOT = iphoneos; }; name = Debug; baseConfigurationReference = 1A0000000000000000000010; };
+		1A000000000000000000000E = { isa = XCBuildConfiguration; buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.9; SDKROOT = iphoneos; }; name = Release; baseConfigurationReference = 1A0000000000000000000011; };
+		1A0000000000000000000010 = { isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ../Config/Debug.xcconfig; };
+		1A0000000000000000000011 = { isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ../Config/Release.xcconfig; };
+	};
+	rootObject = 1A0000000000000000000001;
+}

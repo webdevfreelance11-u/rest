@@ -1,0 +1,4 @@
+// Copy to Debug.xcconfig (gitignored) and set your LAN IP.
+API_BASE_URL = http://192.168.1.100/rest/api/v1/
+PRODUCT_BUNDLE_IDENTIFIER = com.example.restaurantapp.dev
+CODE_SIGN_STYLE = Automatic

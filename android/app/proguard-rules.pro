@@ -1,0 +1,3 @@
+-keep class com.example.restaurantapp.javaapi.model.** { *; }
+-keep class com.squareup.moshi.** { *; }
+-dontwarn okhttp3.internal.platform.**

@@ -1,0 +1,4 @@
+// Copy to Release.xcconfig (gitignored) and set your HTTPS production domain.
+API_BASE_URL = https://api.example.com/rest/api/v1/
+PRODUCT_BUNDLE_IDENTIFIER = com.example.restaurantapp
+CODE_SIGN_STYLE = Automatic

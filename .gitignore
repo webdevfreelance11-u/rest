@@ -1,0 +1,35 @@
+# Secrets / local config
+.env
+**/local.properties
+**/*.xcconfig
+!**/*.xcconfig.example
+**/keystore/
+**/*.jks
+**/*.keystore
+
+# Android / Gradle
+.gradle/
+local.properties
+android/.idea/
+*.iml
+android/app/build/
+android/build/
+android/captures/
+android/.externalNativeBuild/
+android/local.properties
+
+# iOS / Xcode
+ios/**/build/
+ios/**/.build/
+*.xcuserdatad
+xcuserdata/
+DerivedData/
+*.xcworkspace/xcuserdata/
+
+# PHP / general
+*.log
+.DS_Store
+vendor/
+uploads/
+*.sql
+!database.sql.example
