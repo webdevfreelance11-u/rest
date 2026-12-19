@@ -14,13 +14,21 @@ restaurant-app/
 
 ## Defaults used
 
-* One monorepo, default branch `main`, pushed as a public repo (`webdevfreelance11-u/rest`).
+* One monorepo, default branch `main`, public repo: https://github.com/webdevfreelance11-u/rest
+
 * Android debug base URL: `10.0.2.2` (emulator) or LAN IP from untracked `local.properties`.
 * Android release base URL: placeholder HTTPS domain in `build.gradle.kts`.
 * iOS debug/release URLs are supplied via untracked `.xcconfig` files.
 * No table booking anywhere (no screen, route, button, API endpoint or admin tab).
 
 ## Quick start
+
+Clone:
+
+```bash
+git clone https://github.com/webdevfreelance11-u/rest.git
+cd rest
+```
 
 ### Android
 ```bash
