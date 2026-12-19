@@ -1,0 +1,21 @@
+name: main
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify no secrets in diff
+        run: |
+          git diff --cached | grep -iE 'password|token|secret|key' && exit 1 || true
+          git diff | grep -iE 'password|token|secret|key' && exit 1 || true
+      - name: Show repo info
+        run: |
+          echo "Branch: $(git branch --show-current)"
+          echo "Last commit: $(git log -1 --oneline)"
