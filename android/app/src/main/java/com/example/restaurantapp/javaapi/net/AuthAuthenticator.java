@@ -51,7 +51,7 @@ public final class AuthAuthenticator implements Authenticator {
         @com.squareup.moshi.Json(name = "access_token") public String accessToken;
         @com.squareup.moshi.Json(name = "refresh_token") public String refreshToken;
     }
-    private static final class RefreshEnvelope {
+    public static final class RefreshEnvelope {
         @com.squareup.moshi.Json(name = "data") public TokenPair data;
     }
 }

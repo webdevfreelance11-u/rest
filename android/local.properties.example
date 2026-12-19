@@ -1,4 +1,4 @@
 ## Copy to local.properties and set the LAN IP of the machine hosting the API.
 ## The real local.properties is gitignored and must never be committed.
-sdk.dir=C\\:\\\\Users\\\\You\\\\AppData\\\\Local\\\\Android\\\\Sdk
+sdk.dir=C\:\\Users\\You\\AppData\\Local\\Android\\Sdk
 api.base.url=http://192.168.1.100/rest/api/v1/

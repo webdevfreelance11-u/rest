@@ -8,7 +8,7 @@
         android:label="Restaurant"
         android:supportsRtl="true"
         android:theme="@style/Theme.Restaurant"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="${usesCleartextTraffic}">
         <activity
             android:name=".MainActivity"
             android:exported="true"

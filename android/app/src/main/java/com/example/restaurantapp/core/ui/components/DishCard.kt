@@ -1,5 +1,6 @@
 package com.example.restaurantapp.core.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -26,8 +27,8 @@ fun DishCard(dish: Dish, onAdd: (Dish) -> Unit, onOpen: (Dish) -> Unit) {
                 Text(dish.name, style = MaterialTheme.typography.titleMedium)
                 Text(dish.description ?: "", style = MaterialTheme.typography.bodySmall, maxLines = 2)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(10.dp).padding(1.dp),
-                        androidx.compose.foundation.background(if (dish.isVeg) androidx.compose.ui.graphics.Color(0xFF16A34A) else androidx.compose.ui.graphics.Color(0xFFB91C1C)))
+                    Box(Modifier.size(10.dp).background(
+                        if (dish.isVeg) androidx.compose.ui.graphics.Color(0xFF16A34A) else androidx.compose.ui.graphics.Color(0xFFB91C1C)))
                     Spacer(Modifier.width(6.dp))
                     PriceText(dish.price)
                 }
