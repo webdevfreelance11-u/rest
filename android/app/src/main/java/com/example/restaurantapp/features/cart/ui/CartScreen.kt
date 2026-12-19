@@ -7,6 +7,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.restaurantapp.features.cart.data.CartStore
 import com.example.restaurantapp.core.ui.components.EmptyState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import kotlin.font.asString
 
 @Composable
 fun CartScreen(onCheckout: () -> Unit) {
@@ -22,7 +25,7 @@ fun CartScreen(onCheckout: () -> Unit) {
             Spacer(Modifier.height(16.dp))
             OutlinedTextField(value = "", onValueChange = {}, label = { Text("Promo code (validated by server)") }, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(16.dp))
-            Text("Subtotal, discount, tax and delivery are calculated by the server at checkout.", style = MaterialTheme.typography.bodyMedium)
+            Text("$count item(s) in your cart", style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(16.dp))
             Button(onClick = onCheckout, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Proceed to checkout") }
         }
