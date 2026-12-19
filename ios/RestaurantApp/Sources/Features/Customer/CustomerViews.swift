@@ -47,7 +47,7 @@ struct MenuView: View {
                     Button("Non-veg") { vm.veg = "nonveg"; Task { await vm.load() } }
                 }
                 if vm.isLoading { ProgressView() }
-                else if let err = vm.errorMessage { ContentUnavailableView("Error", systemImage: "exclamationmark.triangle", description: Text(err)) }
+                else if let err = vm.errorMessage { VStack { Image(systemName: "exclamationmark.triangle"); Text(err) }.foregroundStyle(.red) }
                 else {
                     List(vm.dishes) { dish in
                         HStack {

@@ -42,7 +42,7 @@ fun CheckoutScreen(onPlaced: (String) -> Unit) {
 
 @Composable
 private fun SegmentedButtons(value: String, onChange: (String) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spread, modifier = Modifier.fillMaxWidth()) {
+    Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
         listOf("dinein" to "Dine-in", "takeaway" to "Takeaway", "delivery" to "Delivery").forEach { (v, label) ->
             FilterChip(selected = value == v, onClick = { onChange(v) }, label = { Text(label) })
         }

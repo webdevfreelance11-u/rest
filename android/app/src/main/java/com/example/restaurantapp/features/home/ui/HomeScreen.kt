@@ -13,7 +13,7 @@ fun HomeScreen(onOrder: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         Text("Fresh pizza, burgers and sides. Earn points on every order.", style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spread, modifier = Modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
             listOf("Pizza", "Burgers", "Sides", "Deals").forEach {
                 FilterChip(selected = false, onClick = onOrder, label = { Text(it) })
             }

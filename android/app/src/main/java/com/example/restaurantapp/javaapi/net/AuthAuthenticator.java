@@ -37,8 +37,7 @@ public final class AuthAuthenticator implements Authenticator {
         Request req = new Request.Builder().url(BuildConfig.API_BASE_URL + path).post(body).build();
         try (Response refreshResponse = client.newCall(req).execute()) {
             if (!refreshResponse.isSuccessful()) { store.clear(); return null; }
-            var type = com.squareup.moshi.Types.newParameterizedType(ApiEnvelope.class, TokenPair.class);
-            ApiEnvelope<TokenPair> env = moshi.adapter(type).fromJson(refreshResponse.body().string());
+            RefreshEnvelope env = moshi.adapter(RefreshEnvelope.class).fromJson(refreshResponse.body().string());
             if (env == null || env.data == null) { store.clear(); return null; }
             store.save(env.data.accessToken, env.data.refreshToken, audience);
             return response.request().newBuilder()
@@ -51,5 +50,8 @@ public final class AuthAuthenticator implements Authenticator {
     public static final class TokenPair {
         @com.squareup.moshi.Json(name = "access_token") public String accessToken;
         @com.squareup.moshi.Json(name = "refresh_token") public String refreshToken;
+    }
+    private static final class RefreshEnvelope {
+        @com.squareup.moshi.Json(name = "data") public TokenPair data;
     }
 }

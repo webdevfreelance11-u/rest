@@ -26,7 +26,7 @@ fun MenuScreen(vm: CatalogViewModel = hiltViewModel(), onOpenDish: (Int) -> Unit
         Column(Modifier.padding(pad).padding(horizontal = 12.dp)) {
             OutlinedTextField(value = state.query, onValueChange = vm::setQuery,
                 label = { Text("Search dishes") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spread()) {
+            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 FilterChip(selected = state.veg == null, onClick = { vm.setVeg(null) }, label = { Text("All") })
                 Spacer(Modifier.width(6.dp))
                 FilterChip(selected = state.veg == "veg", onClick = { vm.setVeg("veg") }, label = { Text("Veg") })

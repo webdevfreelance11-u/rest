@@ -5,14 +5,16 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.restaurantapp.features.cart.data.CartStore
 import com.example.restaurantapp.core.ui.components.EmptyState
 
 @Composable
-fun CartScreen(store: CartStore = hiltViewModel(), onCheckout: () -> Unit) {
+fun CartScreen(onCheckout: () -> Unit) {
+    val store = remember { CartStore(LocalContext.current) }
     val count by store.count.collectAsState(initial = 0)
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Text("Your cart", style = MaterialTheme.typography.headlineMedium)
