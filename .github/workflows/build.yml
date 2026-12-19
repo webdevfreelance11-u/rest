@@ -20,9 +20,12 @@ jobs:
       - uses: android-actions/setup-android@v3
       - name: Build debug APK
         working-directory: android
+        env:
+          TERM=dumb
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --stop 2>/dev/null || true
+          ./gradlew assembleDebug -Dorg.gradle.jvmargs="-Xmx2g" --no-daemon 2>&1
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
