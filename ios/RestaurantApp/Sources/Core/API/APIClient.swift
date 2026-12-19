@@ -8,9 +8,9 @@ final class APIClient {
 
     private var baseURL: URL {
         #if DEBUG
-        let s = Bundle.main.infoDictionary?["API_BASE_URL"] as? String ?? "http://127.0.0.1:8000/api/v1/"
+        let s = Bundle.main.infoDictionary?["API_BASE_URL"] as? String ?? "https://site.khanit.tech/res/api/v1/"
         #else
-        let s = Bundle.main.infoDictionary?["API_BASE_URL"] as? String ?? "https://api.example.com/api/v1/"
+        let s = Bundle.main.infoDictionary?["API_BASE_URL"] as? String ?? "https://site.khanit.tech/res/api/v1/"
         #endif
         return URL(string: s)!
     }

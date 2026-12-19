@@ -1,5 +1,5 @@
-// Copy to Debug.xcconfig (gitignored) and set your LAN IP.
-API_BASE_URL = http://192.168.1.100/rest/api/v1/
+// Debug build also uses the live Hostinger API.
+API_BASE_URL = https:/$()/site.khanit.tech/res/api/v1/
 INFOPLIST_KEY_API_BASE_URL = $(API_BASE_URL)
 PRODUCT_BUNDLE_IDENTIFIER = com.example.restaurantapp.dev
 CODE_SIGN_STYLE = Automatic

@@ -25,7 +25,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "API_BASE_URL", "\"${localApiUrl ?: "http://10.0.2.2/rest/api/v1/"}\"")
+        buildConfigField("String", "API_BASE_URL", "\"${localApiUrl ?: "https://site.khanit.tech/res/api/v1/"}\"")
         manifestPlaceholders["usesCleartextTraffic"] = "true"
     }
 
@@ -36,7 +36,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            buildConfigField("String", "API_BASE_URL", "\"https://api.example.com/rest/api/v1/\"")
+            buildConfigField("String", "API_BASE_URL", "\"https://site.khanit.tech/res/api/v1/\"")
         }
     }
     compileOptions {
