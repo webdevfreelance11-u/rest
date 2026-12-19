@@ -1,0 +1,36 @@
+name: android-build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Set up Android SDK (using ubuntu-latest tools)
+        run: |
+          chmod +x $ANDROID_HOME/cmdline-tools/latest/sdkmanager
+          $ANDROID_HOME/cmdline-tools/latest/sdkmanager --licenses 2>&1 || true
+          $ANDROID_HOME/cmdline-tools/latest/sdk "platforms;android-33" 2>&1 || true
+      - name: Stop any running Gradle daemons
+        run: ./gradlew --stop 2>/dev/null || true
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          ./gradlew assembleDebug -Dorg.gradle.jvmargs="-Xmx3g" --no-daemon 2>&1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
